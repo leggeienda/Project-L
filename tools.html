@@ -1,144 +1,141 @@
 <!DOCTYPE html>
-<html lang="it" class="dark">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Esplora i toolkit di NovaNest: strumenti gratuiti e utili per studenti, creator e sviluppatori." />
+    <meta name="description" content="Explore NovaNest tools: free, useful projects for students, creators, and developers." />
+    <meta name="theme-color" content="#07090f" />
     <title>Toolkit | NovaNest</title>
-
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      :root { color-scheme: dark; --bg: #07090f; --line: rgba(148,163,184,.15); --ease: cubic-bezier(.2,.8,.2,1); }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { min-height: 100vh; color: #eef2f8; background: var(--bg); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .ambient { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; background: radial-gradient(ellipse at 50% 0%,rgba(32,45,70,.2),transparent 55%),#07090f; }
+      .ambient::before,.ambient::after { content:""; position:absolute; width:min(60vw,760px); aspect-ratio:1; border-radius:50%; filter:blur(100px); opacity:.2; will-change:transform; }
+      .ambient::before { top:-34%; left:-18%; background:radial-gradient(circle,rgba(59,130,246,.7),rgba(6,182,212,.18) 42%,transparent 70%); animation:drift-blue 30s ease-in-out infinite alternate; }
+      .ambient::after { right:-24%; bottom:-44%; background:radial-gradient(circle,rgba(153,27,27,.75),rgba(220,38,38,.22) 42%,transparent 70%); animation:drift-red 36s ease-in-out infinite alternate; }
+      .ambient-grid { position:absolute; inset:0; opacity:.17; background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px); background-size:46px 46px; mask-image:radial-gradient(ellipse at center,#000 15%,transparent 82%); }
+      .glass { background:rgba(10,13,21,.78); border-color:var(--line); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+      .tool-card { position:relative; overflow:hidden; background:linear-gradient(145deg,rgba(20,25,37,.9),rgba(10,14,22,.88)); border:1px solid var(--line); box-shadow:0 18px 55px rgba(0,0,0,.2); transition:transform 220ms var(--ease),border-color 220ms ease,box-shadow 220ms ease; }
+      .tool-card::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; background:radial-gradient(480px circle at var(--pointer-x,50%) var(--pointer-y,0%),rgba(59,130,246,.12),transparent 45%); transition:opacity 220ms ease; }
+      .tool-card:hover { transform:translateY(-4px); border-color:rgba(103,232,249,.32); box-shadow:0 22px 60px rgba(0,0,0,.32),0 0 28px rgba(59,130,246,.07); }
+      .tool-card:hover::before { opacity:1; }
+      .reveal { opacity:0; transform:translateY(16px); transition:opacity 600ms var(--ease),transform 600ms var(--ease); }
+      .reveal.visible { opacity:1; transform:translateY(0); }
+      .btn { transition:transform 180ms var(--ease),box-shadow 180ms ease,background-color 180ms ease,border-color 180ms ease,color 180ms ease; }
+      .btn:hover { transform:translateY(-2px); }
+      .btn:active { transform:translateY(0) scale(.98); }
+      .btn-primary { background:linear-gradient(115deg,#0891b2,#2563eb 62%,#7c3aed); box-shadow:0 10px 32px rgba(37,99,235,.2); }
+      .btn-primary:hover { box-shadow:0 14px 40px rgba(37,99,235,.32); filter:brightness(1.08); }
+      .btn-secondary { background:rgba(15,19,29,.72); border:1px solid rgba(148,163,184,.2); }
+      .btn-secondary:hover { border-color:rgba(103,232,249,.45); background:rgba(20,26,38,.9); }
+      .live-dot { box-shadow:0 0 0 0 rgba(52,211,153,.55); animation:pulse-ring 2.2s ease-out infinite; }
+      .toast { opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity 200ms ease,transform 200ms var(--ease); }
+      .toast.is-visible { opacity:1; transform:translateY(0); }
+      a:focus-visible,button:focus-visible { outline:2px solid #67e8f9; outline-offset:4px; }
+      @keyframes drift-blue { to { transform:translate3d(22vw,14vh,0) scale(1.12) rotate(18deg); } }
+      @keyframes drift-red { to { transform:translate3d(-18vw,-16vh,0) scale(1.08) rotate(-16deg); } }
+      @keyframes pulse-ring { 70% { box-shadow:0 0 0 8px rgba(52,211,153,0); } 100% { box-shadow:0 0 0 0 rgba(52,211,153,0); } }
+      @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } .reveal { opacity:1; transform:none; } }
+    </style>
   </head>
-
-  <body class="min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white scrollbar-thin">
-    <header class="sticky top-0 z-50 border-b border-borderbg glass">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <a href="./index.html" class="flex items-center space-x-3 cursor-pointer focus-ring group">
-          <div class="p-2 bg-brand-500/10 border border-brand-500/30 rounded-xl text-brand-500 shadow-glow transition-transform duration-300 group-hover:scale-105">
-            <i data-lucide="code-2" class="w-5 h-5"></i>
-          </div>
-          <span class="font-black text-xl tracking-tight bg-gradient-to-r from-white via-cyan-200 to-brand-500 bg-clip-text text-transparent">NovaNest</span>
+  <body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/40 selection:text-white">
+    <div class="ambient" aria-hidden="true"><div class="ambient-grid"></div></div>
+    <header class="sticky top-0 z-50 border-b glass">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between">
+        <a href="./index.html" class="flex items-center gap-3 rounded-xl focus-visible:outline-none" aria-label="NovaNest home">
+          <span class="p-2 rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-300 shadow-[0_0_26px_rgba(34,211,238,.12)]"><i data-lucide="code-2" class="w-5 h-5"></i></span>
+          <span class="font-black text-xl tracking-tight bg-gradient-to-r from-white via-cyan-100 to-cyan-400 bg-clip-text text-transparent">NovaNest</span>
         </a>
-
-        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium" aria-label="Navigazione principale">
-          <a href="./index.html" class="text-gray-400 hover:text-brand-500 transition-colors">Home</a>
-          <a href="./about.html" class="text-gray-400 hover:text-brand-500 transition-colors">Chi siamo</a>
-          <a href="./tools.html" class="text-brand-500 transition-colors">Toolkit</a>
-          <a href="./community.html" class="text-gray-400 hover:text-brand-500 transition-colors">Community</a>
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium" aria-label="Main navigation">
+          <a href="./index.html" class="text-slate-400 hover:text-white transition-colors">Home</a>
+          <a href="./about.html" class="text-slate-400 hover:text-white transition-colors">About</a>
+          <a href="./tools.html" aria-current="page" class="text-cyan-300">Toolkit</a>
+          <a href="./community.html" class="text-slate-400 hover:text-white transition-colors">Community</a>
         </nav>
-
-        <div class="flex items-center">
-          <a href="./community.html" class="focus-ring px-4 py-2 text-xs font-semibold rounded-xl bg-brand-500 hover:bg-brand-600 text-white transition-all shadow-lg hover:shadow-brand-500/20">
-            Proponi idea
-          </a>
-        </div>
+        <a href="./community.html" class="btn btn-primary px-4 py-2.5 text-xs font-semibold rounded-xl text-white inline-flex items-center gap-2">Share an idea <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
       </div>
     </header>
 
-    <main class="flex-grow page-shell">
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
-        <div class="reveal text-center mb-10">
-          <div class="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-400">
-            <span class="h-2 w-2 rounded-full bg-brand-500 animate-pulse"></span>
-            Toolkit
-          </div>
-          <h1 class="mt-6 text-4xl md:text-6xl font-black text-white leading-tight">Strumenti creati per risolvere problemi reali.</h1>
+    <main class="flex-grow">
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 md:pt-24 pb-20 md:pb-28">
+        <div class="reveal max-w-3xl mx-auto text-center mb-12 md:mb-16">
+          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[.07] px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[.17em] text-emerald-200"><span class="live-dot h-2 w-2 rounded-full bg-emerald-400"></span> Online <span class="text-slate-600">/</span> Community toolkit</div>
+          <h1 class="mt-7 text-4xl md:text-6xl font-black tracking-[-.05em] text-white leading-[1.04]">Tools for real life.<br /><span class="bg-gradient-to-r from-cyan-300 via-blue-400 to-rose-400 bg-clip-text text-transparent">Built to make things easier.</span></h1>
+          <p class="mt-5 max-w-2xl mx-auto text-sm md:text-base text-slate-400 leading-relaxed">Explore useful projects made for students, creators, and developers. Every tool starts with a real need—and gets better with your feedback.</p>
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-3 text-xs text-slate-400"><span class="inline-flex items-center gap-2 rounded-full border border-white/[.07] bg-white/[.025] px-3 py-2"><i data-lucide="gift" class="w-3.5 h-3.5 text-cyan-300"></i>Free to explore</span><span class="inline-flex items-center gap-2 rounded-full border border-white/[.07] bg-white/[.025] px-3 py-2"><i data-lucide="users-round" class="w-3.5 h-3.5 text-rose-300"></i>Made with the community</span></div>
         </div>
 
-        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-          <article class="reveal soft-card rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <span class="inline-flex px-3 py-1 rounded-lg bg-brand-500/10 border border-brand-500/20 text-brand-500 text-xs font-semibold">C++</span>
-              <h2 class="mt-4 text-xl font-bold text-white">Fast File Organizer</h2>
-              <p class="mt-3 text-sm text-gray-400 leading-relaxed">Ordina file, cartelle e documenti in modo facile e veloce senza frizioni.</p>
-            </div>
-            <button class="mt-6 px-3 py-2 rounded-xl bg-darkbg hover:bg-brand-500 hover:text-white border border-borderbg text-xs font-medium text-gray-300 transition-colors">
-              Scarica eseguibile
-            </button>
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6">
+          <article class="reveal tool-card rounded-2xl p-6 md:p-7 flex flex-col justify-between min-h-[250px]">
+            <div><div class="flex items-center justify-between"><span class="inline-flex px-2.5 py-1 rounded-lg bg-cyan-400/[.08] border border-cyan-300/15 text-cyan-200 text-[10px] font-bold tracking-wide">C++</span><i data-lucide="folder-sync" class="w-5 h-5 text-cyan-300/70"></i></div><h2 class="mt-5 text-xl font-bold text-white">Fast File Organizer</h2><p class="mt-2.5 text-sm text-slate-400 leading-relaxed">Sort files, folders, and documents quickly and easily, without the busywork.</p></div>
+            <button type="button" class="tool-action btn btn-secondary mt-7 w-full px-4 py-3 rounded-xl text-xs font-semibold text-slate-200 inline-flex items-center justify-center gap-2" data-action="Download executable"><i data-lucide="download" class="w-4 h-4 text-cyan-300"></i>Download executable</button>
           </article>
+          <article class="reveal tool-card rounded-2xl p-6 md:p-7 flex flex-col justify-between min-h-[250px]">
+            <div><div class="flex items-center justify-between"><span class="inline-flex px-2.5 py-1 rounded-lg bg-violet-400/[.08] border border-violet-300/15 text-violet-200 text-[10px] font-bold tracking-wide">Education</span><i data-lucide="graduation-cap" class="w-5 h-5 text-violet-300/70"></i></div><h2 class="mt-5 text-xl font-bold text-white">Student GPA Tracker</h2><p class="mt-2.5 text-sm text-slate-400 leading-relaxed">Track grades, calculate averages, and set clear goals for your studies.</p></div>
+            <button type="button" class="tool-action btn btn-secondary mt-7 w-full px-4 py-3 rounded-xl text-xs font-semibold text-slate-200 inline-flex items-center justify-center gap-2" data-action="Open tool"><i data-lucide="arrow-up-right" class="w-4 h-4 text-violet-300"></i>Open tool</button>
+          </article>
+          <article class="reveal tool-card rounded-2xl p-6 md:p-7 flex flex-col justify-between min-h-[250px]">
+            <div><div class="flex items-center justify-between"><span class="inline-flex px-2.5 py-1 rounded-lg bg-emerald-400/[.08] border border-emerald-300/15 text-emerald-200 text-[10px] font-bold tracking-wide">Web</span><i data-lucide="layout-dashboard" class="w-5 h-5 text-emerald-300/70"></i></div><h2 class="mt-5 text-xl font-bold text-white">Workflow Dashboard</h2><p class="mt-2.5 text-sm text-slate-400 leading-relaxed">Bring tasks, ideas, feedback, and notes together in one clear workspace.</p></div>
+            <button type="button" class="tool-action btn btn-secondary mt-7 w-full px-4 py-3 rounded-xl text-xs font-semibold text-slate-200 inline-flex items-center justify-center gap-2" data-action="View demo"><i data-lucide="play" class="w-4 h-4 text-emerald-300"></i>View demo</button>
+          </article>
+          <article class="reveal tool-card rounded-2xl p-6 md:p-7 flex flex-col justify-between min-h-[250px]">
+            <div><div class="flex items-center justify-between"><span class="inline-flex px-2.5 py-1 rounded-lg bg-sky-400/[.08] border border-sky-300/15 text-sky-200 text-[10px] font-bold tracking-wide">Productivity</span><i data-lucide="timer" class="w-5 h-5 text-sky-300/70"></i></div><h2 class="mt-5 text-xl font-bold text-white">Focus Planner</h2><p class="mt-2.5 text-sm text-slate-400 leading-relaxed">Plan focused work sessions, priorities, and breaks—without adding more stress.</p></div>
+            <button type="button" class="tool-action btn btn-secondary mt-7 w-full px-4 py-3 rounded-xl text-xs font-semibold text-slate-200 inline-flex items-center justify-center gap-2" data-action="Explore tool"><i data-lucide="compass" class="w-4 h-4 text-sky-300"></i>Explore tool</button>
+          </article>
+          <article class="reveal tool-card rounded-2xl p-6 md:p-7 flex flex-col justify-between min-h-[250px]">
+            <div><div class="flex items-center justify-between"><span class="inline-flex px-2.5 py-1 rounded-lg bg-amber-400/[.08] border border-amber-300/15 text-amber-200 text-[10px] font-bold tracking-wide">Utility</span><i data-lucide="bell-ring" class="w-5 h-5 text-amber-300/70"></i></div><h2 class="mt-5 text-xl font-bold text-white">Smart Reminder Kit</h2><p class="mt-2.5 text-sm text-slate-400 leading-relaxed">Keep deadlines, appointments, and small goals in view with helpful reminders.</p></div>
+            <button type="button" class="tool-action btn btn-secondary mt-7 w-full px-4 py-3 rounded-xl text-xs font-semibold text-slate-200 inline-flex items-center justify-center gap-2" data-action="Preview tool"><i data-lucide="scan-eye" class="w-4 h-4 text-amber-300"></i>Preview tool</button>
+          </article>
+          <article class="reveal tool-card rounded-2xl p-6 md:p-7 flex flex-col justify-between min-h-[250px]">
+            <div><div class="flex items-center justify-between"><span class="inline-flex px-2.5 py-1 rounded-lg bg-pink-400/[.08] border border-pink-300/15 text-pink-200 text-[10px] font-bold tracking-wide">Creator</span><i data-lucide="panels-top-left" class="w-5 h-5 text-pink-300/70"></i></div><h2 class="mt-5 text-xl font-bold text-white">Content Sprint Board</h2><p class="mt-2.5 text-sm text-slate-400 leading-relaxed">Plan creative projects, themes, and content ideas with a visual workflow.</p></div>
+            <button type="button" class="tool-action btn btn-secondary mt-7 w-full px-4 py-3 rounded-xl text-xs font-semibold text-slate-200 inline-flex items-center justify-center gap-2" data-action="Discover tool"><i data-lucide="arrow-up-right" class="w-4 h-4 text-pink-300"></i>Discover tool</button>
+          </article>
+        </div>
 
-          <article class="reveal soft-card rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <span class="inline-flex px-3 py-1 rounded-lg bg-violet-500/10 border border-violet-500/20 text-violet-400 text-xs font-semibold">School</span>
-              <h2 class="mt-4 text-xl font-bold text-white">Student GPA Tracker</h2>
-              <p class="mt-3 text-sm text-gray-400 leading-relaxed">Calcola voti, medie e obiettivi in modo semplice e utile per il percorso scolastico.</p>
-            </div>
-            <button class="mt-6 px-3 py-2 rounded-xl bg-darkbg hover:bg-brand-500 hover:text-white border border-borderbg text-xs font-medium text-gray-300 transition-colors">
-              Apri strumento
-            </button>
-          </article>
-
-          <article class="reveal soft-card rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <span class="inline-flex px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold">Web</span>
-              <h2 class="mt-4 text-xl font-bold text-white">Workflow Dashboard</h2>
-              <p class="mt-3 text-sm text-gray-400 leading-relaxed">Un centro per task, idea, feedback e osservazioni da usare in modo più chiaro.</p>
-            </div>
-            <button class="mt-6 px-3 py-2 rounded-xl bg-darkbg hover:bg-brand-500 hover:text-white border border-borderbg text-xs font-medium text-gray-300 transition-colors">
-              Vedi demo
-            </button>
-          </article>
-
-          <article class="reveal soft-card rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <span class="inline-flex px-3 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold">Productivity</span>
-              <h2 class="mt-4 text-xl font-bold text-white">Focus Planner</h2>
-              <p class="mt-3 text-sm text-gray-400 leading-relaxed">Organizza sessioni, priorità e momenti di lavoro per essere più produttivi senza stress.</p>
-            </div>
-            <button class="mt-6 px-3 py-2 rounded-xl bg-darkbg hover:bg-brand-500 hover:text-white border border-borderbg text-xs font-medium text-gray-300 transition-colors">
-              Esplora
-            </button>
-          </article>
-
-          <article class="reveal soft-card rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <span class="inline-flex px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold">Utility</span>
-              <h2 class="mt-4 text-xl font-bold text-white">Smart Reminder Kit</h2>
-              <p class="mt-3 text-sm text-gray-400 leading-relaxed">Set di promemoria e notifiche per gestire scadenze, appuntamenti e micro-obiettivi.</p>
-            </div>
-            <button class="mt-6 px-3 py-2 rounded-xl bg-darkbg hover:bg-brand-500 hover:text-white border border-borderbg text-xs font-medium text-gray-300 transition-colors">
-              Preview
-            </button>
-          </article>
-
-          <article class="reveal soft-card rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <span class="inline-flex px-3 py-1 rounded-lg bg-pink-500/10 border border-pink-500/20 text-pink-400 text-xs font-semibold">Creator</span>
-              <h2 class="mt-4 text-xl font-bold text-white">Content Sprint Board</h2>
-              <p class="mt-3 text-sm text-gray-400 leading-relaxed">Pianifica contenuti, temi e idee in modo più semplice e visivo per il lavoro creativo.</p>
-            </div>
-            <button class="mt-6 px-3 py-2 rounded-xl bg-darkbg hover:bg-brand-500 hover:text-white border border-borderbg text-xs font-medium text-gray-300 transition-colors">
-              Discovery
-            </button>
-          </article>
+        <div class="reveal mt-10 md:mt-12 rounded-2xl border border-white/[.08] bg-gradient-to-r from-cyan-500/[.06] via-slate-900/50 to-rose-500/[.06] p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+          <div><p class="text-[10px] uppercase tracking-[.18em] font-bold text-cyan-200">Have an idea?</p><h2 class="mt-2 text-lg md:text-xl font-bold text-white">Help shape what we build next.</h2><p class="mt-1.5 text-sm text-slate-400">Share a real problem, suggest a feature, or tell us what would help you.</p></div>
+          <a href="./community.html" class="btn btn-primary shrink-0 rounded-xl px-5 py-3 text-sm font-semibold text-white inline-flex items-center justify-center gap-2">Share with the community <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
         </div>
       </section>
     </main>
 
-    <footer class="border-t border-slate-800 bg-slate-950/70">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between text-sm text-gray-400 gap-4">
-        <div class="flex items-center gap-2">
-          <i data-lucide="code" class="w-4 h-4 text-brand-400"></i>
-          <span>NovaNest © 2026</span>
-        </div>
-        <div class="flex items-center gap-6">
-          <a href="./index.html" class="hover:text-brand-400 transition-colors">Home</a>
-          <a href="./about.html" class="hover:text-brand-400 transition-colors">Chi siamo</a>
-          <a href="./community.html" class="hover:text-brand-400 transition-colors">Community</a>
-        </div>
+    <footer class="border-t border-white/[.08] bg-black/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div class="flex items-center gap-2"><i data-lucide="code-2" class="w-4 h-4 text-cyan-300"></i><span>NovaNest © 2026 · Built with the community.</span></div>
+        <nav class="flex items-center gap-6" aria-label="Footer navigation"><a href="./index.html" class="hover:text-white transition-colors">Home</a><a href="./about.html" class="hover:text-white transition-colors">About</a><a href="./community.html" class="hover:text-white transition-colors">Community</a></nav>
       </div>
     </footer>
 
+    <div id="tool-toast" class="toast fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border border-white/10 bg-slate-900/95 px-4 py-3 text-sm text-slate-100 shadow-2xl backdrop-blur-xl" role="status" aria-live="polite">This tool is being prepared for release.</div>
     <script>
       document.addEventListener('DOMContentLoaded', () => {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) entry.target.classList.add('visible');
-          });
-        }, { threshold: 0.12 });
-
-        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
         if (window.lucide) lucide.createIcons();
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const reveals = document.querySelectorAll('.reveal');
+        if (reducedMotion || !('IntersectionObserver' in window)) reveals.forEach((item) => item.classList.add('visible'));
+        else {
+          const observer = new IntersectionObserver((entries, currentObserver) => entries.forEach((entry) => {
+            if (entry.isIntersecting) { entry.target.classList.add('visible'); currentObserver.unobserve(entry.target); }
+          }), { threshold: 0.12 });
+          reveals.forEach((item) => observer.observe(item));
+        }
+        document.querySelectorAll('.tool-card').forEach((card) => card.addEventListener('pointermove', (event) => {
+          const bounds = card.getBoundingClientRect();
+          card.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
+          card.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
+        }, { passive: true }));
+        const toast = document.getElementById('tool-toast');
+        let toastTimer;
+        document.querySelectorAll('.tool-action').forEach((button) => button.addEventListener('click', () => {
+          toast.textContent = `${button.dataset.action} — this tool is being prepared for release.`;
+          toast.classList.add('is-visible');
+          window.clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 3000);
+        }));
       });
     </script>
   </body>
